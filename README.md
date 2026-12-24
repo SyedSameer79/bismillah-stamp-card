@@ -4,8 +4,8 @@ Standalone web app. Works in **any phone browser** — no Muse, no app install.
 Customer scans QR at the counter → enters name + phone → taps **Get Stamp** →
 request goes to the owner → owner approves with one tap → stamp registers
 **1/10, 2/10 …** under the customer's name → customer card updates live
-(polls every 3 seconds). **10 stamps = 1kg chicken FREE.** Owner taps
-**Give 1kg FREE** to redeem and reset the card.
+(polls every 3 seconds). **10 stamps = 200 grams chicken FREE.** Owner taps
+**Give 200 grams FREE** to redeem and reset the card.
 
 - Customer page: `/`
 - Owner page: `/owner` (password login; password lives only in the server
@@ -84,7 +84,7 @@ python3 scripts/make_qr.py https://bismillah-stamp-card.onrender.com
 ```
 
 This creates `qr.png`. Print it on the counter stand with the text
-“Scan cheyandi — 10 stamps = 1kg chicken FREE”. Customers scan → stamp card
+“Scan cheyandi — 10 stamps = 200 grams chicken FREE”. Customers scan → stamp card
 opens in their phone browser. The owner keeps `/owner` open on his phone
 (bookmark it; login lasts 12 hours).
 

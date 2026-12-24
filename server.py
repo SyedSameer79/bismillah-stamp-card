@@ -6,7 +6,7 @@ Standalone, dependency-free Python app (stdlib only).
 Customer: opens public URL / QR -> name + phone -> Get Stamp -> request to owner.
 Owner:    /owner -> password login (OWNER_PASSWORD env var, server-side only)
           -> sees pending requests live -> Approve (one tap) -> stamp 1/10, 2/10...
-Customer card polls and updates live. 10 stamps = 1kg chicken FREE.
+Customer card polls and updates live. 10 stamps = 200 grams chicken FREE.
 Owner redeems/resets. Customers can never add stamps or see other customers.
 
 Env vars:
@@ -159,7 +159,7 @@ transform:rotate(-8deg)}
 </style></head><body><div class="wrap">
 <div class="eyebrow">✦ FRESH CHICKEN DAILY ✦</div>
 <h1>Bismillah</h1><div class="sub">CHICKEN CENTER</div>
-<div class="offer">10 STAMPS = 1KG CHICKEN FREE</div>
+<div class="offer">10 STAMPS = 200 GRAMS CHICKEN FREE</div>
 
 <div class="steps">
   <div class="step"><b>Name + Number</b>QR scan chesi enter chey</div>
@@ -183,7 +183,7 @@ transform:rotate(-8deg)}
   <div class="msg" id="cardMsg"></div>
   <button id="againBtn">Get Stamp</button>
 </div>
-<div class="foot">Fresh Chicken • Clean Cutting • 10 stamps = 1kg chicken FREE</div>
+<div class="foot">Fresh Chicken • Clean Cutting • 10 stamps = 200 grams chicken FREE</div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -196,7 +196,7 @@ function render(c){
   $('stamps').innerHTML='';
   for(let i=1;i<=10;i++){const d=document.createElement('div');
     d.className='stamp'+(i<=c.stamps?' on':'');d.textContent=i<=c.stamps?'✓':i;$('stamps').appendChild(d);}
-  $('cardMsg').textContent=c.rewardReady?'🎉 1kg chicken FREE ready! Owner ki chupinchandi.':
+  $('cardMsg').textContent=c.rewardReady?'🎉 200 grams chicken FREE ready! Owner ki chupinchandi.':
     c.pending?'Request owner ki vellindi. Waiting for owner approval…':
     c.stamps>0?('Stamp '+c.stamps+'/10 register ayindi. Next time malli Get Stamp tap cheyandi.'):'';
   $('againBtn').disabled=c.pending||c.rewardReady;
@@ -262,7 +262,7 @@ button{padding:13px 16px;border:0;border-radius:12px;font-weight:900;cursor:poin
   <div class="card"><div class="stats">
     <div class="stat"><b id="sCustomers">0</b>Customers</div>
     <div class="stat"><b id="sPending">0</b>Waiting</div>
-    <div class="stat"><b id="sFree">0</b>Free 1kg given</div>
+    <div class="stat"><b id="sFree">0</b>Free 200 grams given</div>
   </div></div>
   <div class="card"><h2>⏳ Stamp requests</h2><div id="pending"></div></div>
   <div class="card"><h2>Customers</h2><div id="customers"></div></div>
@@ -290,14 +290,14 @@ async function refresh(){
     $('customers').innerHTML=s.customers.length?s.customers.map(c=>
       `<div class="row"><div><div class="name">${esc(c.name)} <span class="pill">${c.stamps}/10</span></div>
        <div class="meta">${esc(c.phone)}${c.pending?' • waiting':''}</div></div>
-       ${c.rewardReady?`<button class="redeem" onclick="act('redeem','${c.phone}')">Give 1kg FREE</button>`:''}
+       ${c.rewardReady?`<button class="redeem" onclick="act('redeem','${c.phone}')">Give 200 grams FREE</button>`:''}
        </div>`).join(''):'<p>No customers yet.</p>';
   }catch(e){
     $('panel').classList.add('hidden');$('loginCard').classList.remove('hidden');
   }
 }
 async function act(action,phone){
-  if(action==='redeem'&&!confirm('1kg chicken FREE ichara? Card reset avtundi.'))return;
+  if(action==='redeem'&&!confirm('200 grams chicken FREE ichara? Card reset avtundi.'))return;
   try{await api('/api/owner/'+action,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({phone})});refresh();}catch(e){alert(e.message);}
 }
